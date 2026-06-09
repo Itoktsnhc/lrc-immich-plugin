@@ -396,6 +396,8 @@ function PublishTask.processRenderedPhotos(functionContext, exportContext)
             .. tostring(albumCreationStrategy)
             .. " | lockedFolderMode="
             .. tostring(exportParams.lockedFolderMode)
+            .. " | republishMode="
+            .. tostring(exportParams.republishMode)
             .. " ==="
     )
 

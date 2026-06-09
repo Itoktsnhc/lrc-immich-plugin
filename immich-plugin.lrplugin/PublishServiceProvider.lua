@@ -19,6 +19,7 @@ return {
         { key = "stackOriginalExport", default = false },
         { key = "stackLrStacks", default = false },
         { key = "lockedFolderMode", default = "none" },
+        { key = "republishMode", default = "stack" },
     },
 
     small_icon = "icons/logo_small.png",

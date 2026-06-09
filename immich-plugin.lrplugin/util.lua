@@ -140,6 +140,7 @@ function util.validateExportContextAndConnect(exportContext, contextLabel)
         return nil
     end
     local immich = ImmichAPI:new(exportParams.url, exportParams.apiKey)
+    immich.republishMode = exportParams.republishMode or "stack"
     if not immich:checkConnectivity() then
         ErrorHandler.handleError(
             "Immich connection not working. Check URL and API key in " .. settingsText .. ".",

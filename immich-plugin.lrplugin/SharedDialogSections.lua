@@ -124,6 +124,50 @@ function SharedDialogSections.getLockedFolderSection(f, propertyTable)
     }
 end
 
+-- Generate the Shared 'Re-upload behavior' dialog section.
+-- Controls what happens when a photo the plugin previously uploaded is sent again
+-- (e.g. after re-editing). Only ever affects plugin-owned assets; assets from other
+-- sources (e.g. RAWs in an Immich external library) are never replaced or deleted.
+function SharedDialogSections.getRepublishModeSection(f, propertyTable)
+    local bind = LrView.bind
+    local share = LrView.share
+
+    return {
+        title = "Re-upload behavior",
+        bind_to_object = propertyTable,
+        f:column({
+            spacing = f:control_spacing(),
+            f:row({
+                margin_bottom = 5,
+                f:static_text({
+                    title = "When a photo you already uploaded is sent again (e.g. after re-editing),"
+                        .. " choose what happens to the version already on Immich. Only assets uploaded"
+                        .. " by this plugin are affected.",
+                    alignment = "left",
+                    font = "<system/small>",
+                }),
+            }),
+            f:row({
+                f:static_text({
+                    title = "On re-upload:",
+                    alignment = "right",
+                    width = share("labelWidth"),
+                }),
+                f:popup_menu({
+                    alignment = "left",
+                    immediate = true,
+                    width_in_chars = 40,
+                    items = {
+                        { title = "Keep both, stack new on top (non-destructive, default)", value = "stack" },
+                        { title = "Replace (delete the old version)", value = "replace" },
+                    },
+                    value = bind("republishMode"),
+                }),
+            }),
+        }),
+    }
+end
+
 -- Generate the Shared 'Immich Server connection' dialog section
 function SharedDialogSections.getServerConnectionSection(f, propertyTable)
     local bind = LrView.bind

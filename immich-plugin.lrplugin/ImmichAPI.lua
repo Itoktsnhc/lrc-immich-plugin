@@ -81,6 +81,11 @@ function ImmichAPI:new(url, apiKey)
     local o = setmetatable({}, ImmichAPI)
     o.deviceIdString = DEVICE_ID_STRING
     o.apiBasePath = API_BASE_PATH
+    -- How to handle a re-upload of an asset the plugin previously uploaded:
+    -- "stack" (keep old, stack new on top — default, non-destructive) or
+    -- "replace" (delete the old version). Set per run from exportParams.republishMode;
+    -- only ever affects plugin-owned assets.
+    o.republishMode = "stack"
     o.apiKey = (apiKey ~= nil and type(apiKey) == "string") and apiKey or ""
     o.url = (url ~= nil and type(url) == "string") and url or ""
     return o
@@ -460,6 +465,24 @@ function ImmichAPI:replaceAsset(immichId, pathOrMessage, deviceAssetId, visibili
             if visibility then
                 self:setAssetVisibility(newImmichId, visibility)
             end
+            return newImmichId
+        end
+        -- Non-destructive re-upload: keep the old asset and stack the new one on top instead of
+        -- deleting. Preserves previous versions at the cost of storage growth on every re-upload.
+        if self.republishMode == "stack" then
+            if not self:createStack({ newImmichId, immichId }) then
+                log:warn(
+                    "replaceAsset(stack): failed to stack new asset "
+                        .. newImmichId
+                        .. " with old "
+                        .. immichId
+                        .. "; both assets kept but left unstacked"
+                )
+            end
+            if visibility then
+                self:setAssetVisibility(newImmichId, visibility)
+            end
+            log:info("replaceAsset(stack): kept old " .. immichId .. ", stacked new " .. newImmichId .. " on top")
             return newImmichId
         end
         if self:copyAssetMetadata(immichId, newImmichId) then
