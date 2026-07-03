@@ -13,7 +13,6 @@ end
 function PublishDialogSections.sectionsForTopOfDialog(f, propertyTable)
     local result = {
         SharedDialogSections.getOriginalFilesSection(f, propertyTable),
-        SharedDialogSections.getRepublishModeSection(f, propertyTable),
         SharedDialogSections.getLockedFolderSection(f, propertyTable),
         SharedDialogSections.getServerConnectionSection(f, propertyTable),
     }

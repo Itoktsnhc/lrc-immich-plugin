@@ -18,7 +18,6 @@ return {
         { key = "stackOriginalExport", default = false },
         { key = "stackLrStacks", default = false },
         { key = "lockedFolderMode", default = "none" },
-        { key = "republishMode", default = "stack" },
     },
 
     canExportVideo = true,
